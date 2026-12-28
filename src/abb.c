@@ -16,6 +16,8 @@
 #include "salas.h"
 
 #include <stdio.h>
+#include <string.h>
+#include <unistd.h>
 #include <stdlib.h>
 #include <sys/types.h>
 
@@ -44,7 +46,7 @@ arbol_de_busqueda ABB_Insertar_Nodo(sala S, arbol_de_busqueda T)
 {
 	if(S.nombre == NULL || S.descripcion == NULL || S.tipo == NULL || S.tesoro == NULL || S.enemigo == NULL)
 	{
-		printf("Error: Al menos un miembro string de la sala nulo\n");
+		printf("Error de ABB_Insertar_Nodo: Al menos un miembro string de la sala nulo\n");
 		return T;
 	}
 
@@ -65,7 +67,7 @@ arbol_de_busqueda ABB_Insertar_Nodo(sala S, arbol_de_busqueda T)
 
 	if(S.id == ABB_Obtener_ID_Por_Posicion(T))
 	{
-		printf("Error: El ID comparado es igual al de la sala al ingresar\n");
+		printf("Error de ABB_Insertar_Nodo: El ID comparado es igual al de la sala al ingresar\n");
 		Liberar_Sala(S);
 		return T;
 	}
@@ -86,14 +88,12 @@ arbol_de_busqueda ABB_Insertar_Nodo(sala S, arbol_de_busqueda T)
  * @brief Carga en el ABB las habitaciones visibles de "mazmorra.txt".
  *
  * Si no se encuentra exactamente una sala de tipo INICIO, se indica error y
- * termina el programa.
+ * termina el programa. v
  * Si se encuentran salas con IDs repetidos, se conserva unicamente la
- * primera sala cargada.
- * Si no hay memoria para un nodo, se libera la memoria asignada y termina el
- * programa.
- * Si la sala es inválida (al menos un miembro string en
+ * primera sala cargada. v
+ * Si la sala es inválida (al menos un miembro string en v
  * NULL, es decir, un Crear_Sala fallido) se imprime "Error" y el árbol queda
- * intacto.
+ * intacto. v
  *
  * @param S Sala a insertar
  * @param T ABB donde se debe insertar la sala
@@ -105,6 +105,7 @@ arbol_de_busqueda ABB_Cargar_Habitaciones_Visibles(arbol_de_busqueda T)
 	int leer;
 	int cont_salas = 0;
 	char caracter;
+	int num_salas_inicio = 0;
 	//char string[10];
 
 	// Variables para grabar los valores leidos de mazmorras.txt, y luego copiar en una sala individual.
@@ -160,8 +161,13 @@ arbol_de_busqueda ABB_Cargar_Habitaciones_Visibles(arbol_de_busqueda T)
 			return T;
 		}
 
+		if(strcmp(tipo_sala, "INICIO") == 0)
+		{
+			num_salas_inicio++;
+		}
+
 		T = ABB_Insertar_Nodo(Crear_Sala(id_sala, nombre_sala, descripcion_sala, tipo_sala, 
-			tesoro_sala, enemigo_sala, oculta_sala, 0), T);
+			tesoro_sala, enemigo_sala, oculta_sala), T);
 
 		// Mover el cursor hasta la siguiente linea
 		do
@@ -169,6 +175,15 @@ arbol_de_busqueda ABB_Cargar_Habitaciones_Visibles(arbol_de_busqueda T)
 			caracter = fgetc(archivo);
 		}
 		while(caracter != '\n');
+	}
+
+	if(num_salas_inicio != 1)
+	{
+		printf("Error de ABB_Cargar_Habitaciones_Visibles: Numero de salas de inicio disinto de 1\n");
+		printf("(Salas INICIO cargadas: %d)\n", num_salas_inicio);
+		printf("Terminando...\n");
+		sleep(2);
+		exit(-1);
 	}
 
 	printf("%d salas cargadas.\n", cont_salas);
@@ -203,7 +218,7 @@ posicion ABB_Buscar(int id, arbol_de_busqueda T)
 {
 	if(T == NULL)
 	{
-		printf("Error de abb_find: Arbol vacio\n");
+		printf("Error de ABB_Buscar: Arbol vacio o producto de precio %d no encontrado\n", id);
 		return T;
 	}
 
@@ -211,7 +226,7 @@ posicion ABB_Buscar(int id, arbol_de_busqueda T)
 	// (haber llegado hasta el final y no coincide el ID)
 	if(!T->izquierdo && !T->derecho && ABB_Obtener_ID_Por_Posicion(T) != id)
 	{
-		printf("Error de abb_find: Sala de ID %d no encontrada\n", id);
+		printf("Error de ABB_Buscar: Sala de ID %d no encontrada\n", id);
 		return NULL;
 	}
 	if(ABB_Obtener_ID_Por_Posicion(T) == id)
@@ -359,6 +374,7 @@ void ABB_Imprimir_Postorder(arbol_de_busqueda T)
  * Se libera la memoria del nodo y su sala con el ID dado.
  *
  * @param T ABB a eliminar un nodo
+ * @param price Precio del producto a eliminar
  * @return El ABB en donde se elimino la sala, NULL si es que no esta
  * inicializado
  */
@@ -391,7 +407,7 @@ arbol_de_busqueda ABB_Borrar_Por_ID(int id, arbol_de_busqueda T)
         // Caso de 2 hijos: Reemplazar por el sucesor
         posicion min = ABB_Buscar_Minimo(T->derecho);
         sala copia = Crear_Sala(min->sala.id, min->sala.nombre, min->sala.descripcion, min->sala.tipo,
-								min->sala.tesoro, min->sala.enemigo, min->sala.oculta, min->sala.vecinas);
+								min->sala.tesoro, min->sala.enemigo, min->sala.oculta);
         if(copia.nombre == NULL)
 		{
 			return T; // sin memoria: no tocar el árbol

@@ -110,7 +110,7 @@ lista Cargar_Habitaciones_Ocultas(lista L)
 		}
 
 		L = Insertar_Sala(L, Crear_Sala(id_sala, nombre_sala, descripcion_sala, tipo_sala, 
-			tesoro_sala, enemigo_sala, oculta_sala, 0));
+			tesoro_sala, enemigo_sala, oculta_sala));
 
 		// Mover el cursor hasta la siguiente linea
 		do
@@ -144,7 +144,7 @@ lista Cargar_Habitaciones_Ocultas(lista L)
  */
 lista Insertar_Sala(lista L, sala S)
 {
-	// Restricciones: El inventario debe existir y el inventario no puede estar lleno.
+	// Restricciones: La lista debe existir.
 	// Revisa si el inventario existe.
 	if(L == NULL)
 	{
@@ -152,14 +152,14 @@ lista Insertar_Sala(lista L, sala S)
 		return L;
 	}
 
-	// Posiciona un puntero posicion al ultimo elemento del inventario.
+	// Posiciona un puntero posicion al ultimo elemento de la sala.
 	posicion_lista p = L;
 	while(p->siguiente != NULL)
 	{
 		p = p->siguiente;
 	}
 
-	// Crea el nodo auxilar a sostener el objeto a insertar.
+	// Crea el nodo auxilar a sostener la sala a insertar.
 	posicion_lista aux = malloc(sizeof(struct nodo_lista));
     if(aux == NULL)
     {
@@ -201,7 +201,7 @@ posicion_lista Encontrar_Sala_Por_ID(lista L, int id)
 		if(p->sala.id == id)
 		{
 			//printf("Sala encontrada!\n");
-			//analizar_objeto(p->sala);
+			//Imprimir_Sala(p->sala);
 			return p;
 		}
 		p = p->siguiente;
@@ -231,13 +231,13 @@ posicion_lista Encontrar_Sala_Anterior_Por_ID(lista L, int id)
 	{
 		if(p->siguiente->sala.id == id)
 		{
-			//printf("encontrar_objeto_anterior_por_id: Sala anterior encontrada!\n");
-			//analizar_objeto(p->objeto);
+			//printf("Encontrar_Sala_Anterior_Por_ID: Sala anterior encontrada!\n");
+			//Imprimir_Sala(p->sala);
 			return p;
 		}
 		p = p->siguiente;
 	}
-	//printf("encontrar_objeto_anterior_por_id: Sala no encontrada! :<\n");
+	//printf("Encontrar_Sala_Anterior_Por_ID: Sala no encontrada! :<\n");
 	return NULL;
 }
 

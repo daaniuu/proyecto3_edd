@@ -22,14 +22,13 @@
  * @param tesoro Nombre del tesoro (objeto a ser encontrado) de la sala
  * @param enemigo Nombre de enemigo a encontrar en la sala
  * @param oculta Bandera que determina si una sala esta oculta o no
- * @param vecinas Lista que contiene las IDs de salas adyacentes a la sala
  *
  * @return S Instancia de sala.
 */
 sala Crear_Sala(int id, char* nombre, char* descripcion, char* tipo,
-				char* tesoro, char* enemigo, char oculta, arreglo vecinas)
+				char* tesoro, char* enemigo, char oculta)
 {
-	sala S = {id, NULL, NULL, NULL, NULL, NULL, oculta, 0};
+	sala S = {id, NULL, NULL, NULL, NULL, NULL, oculta};
 
 	S.nombre = malloc(strlen(nombre) + 1);
 	if(S.nombre == NULL)
@@ -91,10 +90,6 @@ sala Crear_Sala(int id, char* nombre, char* descripcion, char* tipo,
 	}
 	strcpy(S.enemigo, enemigo);
 
-	// INICIALIZAR VECINAS ACA
-	vecinas = 0;
-	printf("%d\n(inicializar vecinas!!!!)\n", vecinas);
-
 	return S;
 }
 
@@ -113,7 +108,6 @@ void Imprimir_Sala(sala S)
 	printf("	- Tesoro: %s\n", S.tesoro);
 	printf("	- Enemigo: %s\n", S.enemigo);
 	printf("	- Oculta: %c\n", S.oculta);
-	printf(" - Vecinas: %d\n", S.vecinas);
 	printf("------------------------------------\n");
 }
 

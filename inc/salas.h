@@ -10,8 +10,6 @@
  * @brief Estructura que representa una sala
 */
 
-typedef int arreglo; // REEMPLAZAR POR ARREGLO!!
-
 typedef struct _sala
 {
 	int id; // Identificador de la sala
@@ -21,11 +19,10 @@ typedef struct _sala
 	char* tesoro; // Tesoro (nombre de objeto a ser encontrado) de la sala
 	char* enemigo; // Nombre de enemigo a encontrar en la sala
 	char oculta; // Bandera que determina si una sala esta oculta o no
-	arreglo vecinas; // Lista que contiene las IDs de salas adyacentes a la sala
 } sala;
 
 sala Crear_Sala(int id, char* nombre, char* descripcion, char* tipo,
-				char* tesoro, char* enemigo, char oculta, arreglo vecinas);
+				char* tesoro, char* enemigo, char oculta);
 void Imprimir_Sala(sala S);
 void Liberar_Sala(sala S);
 
